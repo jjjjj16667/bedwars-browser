@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BedWars Browser</title>
+  <style>
+    :root { color-scheme: dark; --panel: rgba(13, 17, 23, .86); }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; background: #79b8ff; font-family: system-ui, sans-serif; }
+    canvas { display: block; }
+    #hud { position: fixed; inset: 0; pointer-events: none; color: white; text-shadow: 0 2px 3px #000; }
+    #top { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; gap: 12px; }
+    .team { background: var(--panel); border: 2px solid #fff3; border-radius: 8px; padding: 8px 14px; }
+    .team.dead { opacity: .45; }
+    #stats { position: absolute; left: 16px; bottom: 16px; background: var(--panel); border-radius: 8px; padding: 10px 14px; }
+    #crosshair { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; transform: translate(-50%, -50%); }
+    #crosshair::before, #crosshair::after { content: ""; position: absolute; background: white; box-shadow: 0 0 2px black; }
+    #crosshair::before { width: 16px; height: 2px; top: 7px; }
+    #crosshair::after { height: 16px; width: 2px; left: 7px; }
+    #shop { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #0008; pointer-events: auto; }
+    #shop.open { display: flex; }
+    .card { background: #20262e; border: 3px solid #708091; border-radius: 12px; padding: 24px; min-width: 330px; }
+    .card h2 { margin-top: 0; }
+    .item { display: flex; justify-content: space-between; gap: 24px; margin: 8px 0; }
+    .item button { cursor: pointer; }
+    #start { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: linear-gradient(135deg,#4aa5d8,#1a4d78); }
+    #start.hidden { display: none; }
+    .start-card { text-align: center; background: var(--panel); border-radius: 16px; padding: 36px; }
+    button.primary { border: 0; border-radius: 8px; background: #2ecc71; color: white; font-size: 20px; padding: 14px 28px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="start">
+    <div class="start-card">
+      <h1>BEDWARS BROWSER</h1>
+      <p>WASD移動 / スペースジャンプ / クリック攻撃 / Eショップ</p>
+      <button id="play" class="primary">ゲーム開始</button>
+    </div>
+  </div>
+  <div id="hud">
+    <div id="top"><div id="blueTeam" class="team">青ベッド: 生存</div><div id="redTeam" class="team">赤ベッド: 生存</div></div>
+    <div id="stats">鉄: <b id="iron">0</b>　金: <b id="gold">0</b></div>
+    <div id="crosshair"></div>
+  </div>
+  <div id="shop">
+    <div class="card">
+      <h2>アイテムショップ</h2>
+      <div class="item"><span>木の剣（攻撃力）</span><button onclick="buySword()">鉄 8</button></div>
+      <div class="item"><span>石レンガ（ブロック×8）</span><button onclick="buyBlocks()">鉄 4</button></div>
+      <div class="item"><span>防具強化</span><button onclick="buyArmor()">金 6</button></div>
+      <p>Escで閉じる</p>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
